@@ -7,8 +7,6 @@ License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 
-Patch0:		fio-eliminate-extra-log-samples.patch
-
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
 BuildRequires:	zlib-devel
@@ -40,7 +38,6 @@ one wants to simulate.
 
 %prep
 %setup -q
-%patch0 -p1
 
 pathfix.py -i %{__python3} -pn \
  tools/fio_jsonplus_clat2csv \
