@@ -1,6 +1,6 @@
 Name:		fio
-Version:	3.19
-Release:	3%{?dist}
+Version:	3.20
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -65,6 +65,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} DESTDIR=$RPM_BUILD_ROOT INSTALL
 %{_datadir}/%{name}/*
 
 %changelog
+* Wed Jun 03 2020 Eric Sandeen <sandeen@redhat.com> 3.20-1
+- New upstream version
+
 * Fri May 15 2020 Martin Bukatovic <mbukatov@redhat.com> 3.19-3
 - Enable http engine. (#1836323)
 
