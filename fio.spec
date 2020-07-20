@@ -1,5 +1,5 @@
 Name:		fio
-Version:	3.20
+Version:	3.21
 Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
@@ -62,6 +62,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} DESTDIR=$RPM_BUILD_ROOT INSTALL
 %{_datadir}/%{name}/*
 
 %changelog
+* Mon Jul 20 2020 Eric Sandeen <sandeen@redhat.com> 3.21-1
+- New upstream version
+
 * Wed Jun 03 2020 Eric Sandeen <sandeen@redhat.com> 3.20-1
 - New upstream version
 
