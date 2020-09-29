@@ -1,6 +1,6 @@
 Name:		fio
 Version:	3.7
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Multithreaded IO generation tool
 
 Group:		Applications/System
@@ -22,6 +22,8 @@ BuildRequires:	numactl-devel
 BuildRequires:	librdmacm-devel
 %endif
 
+Patch0:		fio-3.13-Kill-No-I-O-performed-by-.-message.patch
+
 %description
 fio is an I/O tool that will spawn a number of threads or processes doing
 a particular type of io action as specified by the user.  fio takes a
@@ -32,6 +34,7 @@ one wants to simulate.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 ./configure --disable-optimizations
@@ -54,6 +57,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/%{name}/*
 
 %changelog
+* Fri May 15 2020 Eric Sandeen <sandeen@redhat.com> 3.7-2
+- Remove Kill "No I/O performed by ..." message (#1814955)
+
 * Mon Feb 25 2019 Eric Sandeen <sandeen@redhat.com> 3.7-1
 - New upstream version
 - Adds libpmem ioengine (#1672362)
