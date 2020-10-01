@@ -130,8 +130,10 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %files engine-libaio
 %{_libdir}/fio/libaio.so
 
+%ifarch x86_64
 %files engine-dev-dax
 %{_libdir}/fio/libdev-dax.so
+%endif
 
 %files engine-http
 %{_libdir}/fio/libhttp.so
@@ -139,8 +141,10 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %files engine-nbd
 %{_libdir}/fio/libnbd.so
 
+%ifarch x86_64
 %files engine-pmemblk
 %{_libdir}/fio/libpmemblk.so
+%endif
 
 %files engine-rados
 %{_libdir}/fio/librados.so
