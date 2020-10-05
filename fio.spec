@@ -1,11 +1,15 @@
 Name:		fio
 Version:	3.23
-Release:	4%{?dist}
+Release:	5%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
+
+# Not upstream yet, see:
+# https://bugzilla.redhat.com/show_bug.cgi?id=1884954#c8
+Patch1:         0001-fio-fix-dynamic-engines-soname-definition.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -125,7 +129,7 @@ RDMA engine for %{name}.
 %endif
 
 %prep
-%setup -q
+%autosetup -p1
 
 pathfix.py -i %{__python3} -pn \
  tools/fio_jsonplus_clat2csv \
@@ -188,8 +192,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
-* Mon Oct 05 2020 Richard W.M. Jones <rjones@redhat.com> 3.23-4
+* Mon Oct 05 2020 Richard W.M. Jones <rjones@redhat.com> 3.23-5
 - Disable automatic provides for fio engines (RHBZ#1884954).
+- Apply patch to change SONAME of fio engines (see comment 8 of above bug).
 
 * Thu Oct 01 2020 Richard W.M. Jones <rjones@redhat.com> 3.23-3
 - Add soft dependencies from main package to all the subpackages.
