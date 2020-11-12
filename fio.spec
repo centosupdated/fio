@@ -1,15 +1,12 @@
 Name:		fio
-Version:	3.23
-Release:	5%{?dist}
+Version:	3.24
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 
-# Not upstream yet, see:
-# https://bugzilla.redhat.com/show_bug.cgi?id=1884954#c8
-Patch1:         0001-fio-fix-dynamic-engines-soname-definition.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -23,7 +20,7 @@ BuildRequires:	libpmem-devel
 BuildRequires:	libpmemblk-devel
 %endif
 
-%ifnarch %{arm} i686
+%ifnarch %{arm} %{ix86}
 BuildRequires:	librbd1-devel
 %endif
 
@@ -40,13 +37,12 @@ BuildRequires:	librdmacm-devel
 # subpackages, but allows the engines to be uninstalled if not needed
 # or if the dependencies are too onerous.
 Recommends:     %{name}-engine-libaio
+Recommends:     %{name}-engine-http
+Recommends:     %{name}-engine-nbd
 %ifarch x86-64
 Recommends:     %{name}-engine-dev-dax
-Recommends:     %{name}-engine-http
-%endif
-Recommends:     %{name}-engine-nbd
-%ifarch x86_64
 Recommends:     %{name}-engine-pmemblk
+Recommends:     %{name}-engine-libpmem
 %endif
 %ifnarch %{arm} %{ix86}
 Recommends:     %{name}-engine-rados
@@ -71,21 +67,12 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %description engine-libaio
 Linux libaio engine for %{name}.
 
-%ifarch x86_64
-%package engine-dev-dax
-Summary:        PMDK dev-dax engine for %{name}.
-Requires:       %{name}%{?_isa} = %{version}-%{release}
-
-%description engine-dev-dax
-PMDK dev-dax engine for %{name}.
-
 %package engine-http
 Summary:        HTTP engine for %{name}.
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description engine-http
 HTTP engine for %{name}.
-%endif
 
 %package engine-nbd
 Summary:        Network Block Device engine for %{name}.
@@ -95,12 +82,36 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 Network Block Device (NBD) engine for %{name}.
 
 %ifarch x86_64
+%package engine-dev-dax
+Summary:        PMDK dev-dax engine for %{name}.
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description engine-dev-dax
+dev-dax engine for %{name}.
+Read and write using device DAX to a persistent memory device
+(e.g., /dev/dax0.0) through the PMDK libpmem library.
+%endif
+
+%ifarch x86_64
 %package engine-pmemblk
 Summary:        PMDK pmemblk engine for %{name}.
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description engine-pmemblk
-PMDK pmemblk engine for %{name}.
+pmemblk engine for %{name}.
+Read and write using filesystem DAX to a file on a filesystem mounted with
+DAX on a persistent memory device through the PMDK libpmemblk library.
+%endif
+
+%ifarch x86_64
+%package engine-libpmem
+Summary:        PMDK pmemblk engine for %{name}.
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description engine-libpmem
+libpmem engine for %{name}.
+Read and write using mmap I/O to a file on a filesystem mounted with DAX
+on a persistent memory device through the PMDK libpmem library.
 %endif
 
 %ifnarch %{arm} %{ix86}
@@ -138,9 +149,8 @@ pathfix.py -i %{__python3} -pn \
  tools/plot/fio2gnuplot \
  t/steadystate_tests.py
 
-# Edit /usr/lib path in os/os-linux.h to match Fedora conventions.
-sed -e 's,/usr/lib/,%{_libdir}/,g' -i os/os-linux.h
-
+# Edit /usr/local/lib path in os/os-linux.h to match Fedora conventions.
+sed -e 's,/usr/local/lib/,%{_libdir}/,g' -i os/os-linux.h
 
 %build
 ./configure --disable-optimizations --enable-libnbd --dynamic-libengines
@@ -159,39 +169,48 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %{_mandir}/man1/*
 %{_datadir}/%{name}/*
 
-%files engine-libaio
-%{_libdir}/fio/libaio.so
-
 %ifarch x86_64
 %files engine-dev-dax
-%{_libdir}/fio/libdev-dax.so
+%{_libdir}/fio/fio-dev-dax.so
+%endif
 
 %files engine-http
-%{_libdir}/fio/libhttp.so
+%{_libdir}/fio/fio-http.so
+
+%files engine-libaio
+%{_libdir}/fio/fio-libaio.so
+
+%ifarch x86_64
+%files engine-libpmem
+%{_libdir}/fio/fio-libpmem.so
 %endif
 
 %files engine-nbd
-%{_libdir}/fio/libnbd.so
+%{_libdir}/fio/fio-nbd.so
 
 %ifarch x86_64
 %files engine-pmemblk
-%{_libdir}/fio/libpmemblk.so
+%{_libdir}/fio/fio-pmemblk.so
 %endif
 
 %ifnarch %{arm} %{ix86}
 %files engine-rados
-%{_libdir}/fio/librados.so
+%{_libdir}/fio/fio-rados.so
 
 %files engine-rbd
-%{_libdir}/fio/librbd.so
+%{_libdir}/fio/fio-rbd.so
 %endif
 
 %ifnarch %{arm}
 %files engine-rdma
-%{_libdir}/fio/librdma.so
+%{_libdir}/fio/fio-rdma.so
 %endif
 
 %changelog
+* Thu Nov 12 2020 Eric Sandeen <sandeen@redhat.com> 3.24-1
+- New upstream version
+- Fix dynamic engine loading (#bz1894616)
+
 * Mon Oct 05 2020 Richard W.M. Jones <rjones@redhat.com> 3.23-5
 - Disable automatic provides for fio engines (RHBZ#1884954).
 - Apply patch to change SONAME of fio engines (see comment 8 of above bug).
