@@ -1,5 +1,5 @@
 Name:		fio
-Version:	3.24
+Version:	3.25
 Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
@@ -207,6 +207,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Fri Dec 04 2020 Eric Sandeen <sandeen@redhat.com> 3.25-1
+- New upstream version
+
 * Thu Nov 12 2020 Eric Sandeen <sandeen@redhat.com> 3.24-1
 - New upstream version
 - Fix dynamic engine loading (#bz1894616)
