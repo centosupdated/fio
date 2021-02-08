@@ -1,12 +1,14 @@
 Name:		fio
 Version:	3.25
-Release:	2%{?dist}
+Release:	3%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 
+Patch0:		0001-fio-move-dynamic-library-handle-to-io_ops-structure.patch
+Patch1:		0001-fio-fix-dlopen-refcounting-of-dynamic-engines.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -15,7 +17,7 @@ BuildRequires:	python3-devel
 BuildRequires:	libnbd-devel
 BuildRequires:	libcurl-devel
 BuildRequires:	openssl-devel
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 BuildRequires:	libpmem-devel
 BuildRequires:	libpmemblk-devel
 %endif
@@ -40,7 +42,7 @@ BuildRequires: make
 Recommends:     %{name}-engine-libaio
 Recommends:     %{name}-engine-http
 Recommends:     %{name}-engine-nbd
-%ifarch x86-64
+%ifarch x86-64 ppc64le
 Recommends:     %{name}-engine-dev-dax
 Recommends:     %{name}-engine-pmemblk
 Recommends:     %{name}-engine-libpmem
@@ -82,7 +84,7 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 %description engine-nbd
 Network Block Device (NBD) engine for %{name}.
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %package engine-dev-dax
 Summary:        PMDK dev-dax engine for %{name}.
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -93,7 +95,7 @@ Read and write using device DAX to a persistent memory device
 (e.g., /dev/dax0.0) through the PMDK libpmem library.
 %endif
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %package engine-pmemblk
 Summary:        PMDK pmemblk engine for %{name}.
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -104,7 +106,7 @@ Read and write using filesystem DAX to a file on a filesystem mounted with
 DAX on a persistent memory device through the PMDK libpmemblk library.
 %endif
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %package engine-libpmem
 Summary:        PMDK pmemblk engine for %{name}.
 Requires:       %{name}%{?_isa} = %{version}-%{release}
@@ -170,7 +172,7 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %{_mandir}/man1/*
 %{_datadir}/%{name}/*
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %files engine-dev-dax
 %{_libdir}/fio/fio-dev-dax.so
 %endif
@@ -181,7 +183,7 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %files engine-libaio
 %{_libdir}/fio/fio-libaio.so
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %files engine-libpmem
 %{_libdir}/fio/fio-libpmem.so
 %endif
@@ -189,7 +191,7 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %files engine-nbd
 %{_libdir}/fio/fio-nbd.so
 
-%ifarch x86_64
+%ifarch x86_64 ppc64le
 %files engine-pmemblk
 %{_libdir}/fio/fio-pmemblk.so
 %endif
@@ -208,6 +210,10 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Mon Feb 08 2021 Eric Sandeen <sandeen@redhat.com> 3.25-3
+- Fix segfault with external IO engines and multiple threads
+- Enable dev-dax, pmemblk, libpmem engines for ppc64le
+
 * Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.25-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
 
