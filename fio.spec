@@ -1,14 +1,11 @@
 Name:		fio
-Version:	3.25
-Release:	3%{?dist}
+Version:	3.26
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
-
-Patch0:		0001-fio-move-dynamic-library-handle-to-io_ops-structure.patch
-Patch1:		0001-fio-fix-dlopen-refcounting-of-dynamic-engines.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -210,6 +207,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Fri Mar 12 2021 Eric Sandeen <sandeen@redhat.com> 3.26-1
+- New upstream version
+
 * Mon Feb 08 2021 Eric Sandeen <sandeen@redhat.com> 3.25-3
 - Fix segfault with external IO engines and multiple threads
 - Enable dev-dax, pmemblk, libpmem engines for ppc64le
