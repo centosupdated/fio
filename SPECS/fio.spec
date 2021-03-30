@@ -1,6 +1,6 @@
 Name:		fio
 Version:	3.19
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Multithreaded IO generation tool
 
 Group:		Applications/System
@@ -9,6 +9,10 @@ URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 
 Patch0:		fio-eliminate-extra-log-samples.patch
+Patch1:		0001-Unbreak-the-pmemblk-engine.patch
+Patch2:		0001-init-fix-unit-of-latency_window.patch
+Patch3:		0001-Add-option-latency_run-to-continue-enable-latency_ta.patch
+Patch4:		0001-thread_options-Use-unsigned-int-type-for-exit_what-a.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -35,6 +39,10 @@ one wants to simulate.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 pathfix.py -i %{__python3} -pn \
  doc/conf.py \
@@ -60,6 +68,12 @@ make install prefix=%{_prefix} mandir=%{_mandir} DESTDIR=$RPM_BUILD_ROOT INSTALL
 %{_datadir}/%{name}/*
 
 %changelog
+* Thu Aug 20 2020 Eric Sandeen <sandeen@redhat.com> 3.19-3
+- Fix regression in stonewall (#1869305)
+
+* Tue Jul 14 2020 Eric Sandeen <sandeen@redhat.com> 3.19-2
+- Fix regression in pmemblk engine (#1846843)
+
 * Mon Apr 20 2020 Eric Sandeen <sandeen@redhat.com> 3.19-1
 - Rebase to new upstream + bugfix
 
