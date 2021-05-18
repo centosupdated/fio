@@ -1,11 +1,12 @@
 Name:		fio
 Version:	3.26
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
+Patch0:		0001-don-t-access-dlclose-d-dynamic-ioengine-object-after.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -207,6 +208,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Tue May 18 2021 Eric Sandeen <sandeen@redhat.com> 3.26-2
+- Another fix for dynamic engines (#1956963)
+
 * Fri Mar 12 2021 Eric Sandeen <sandeen@redhat.com> 3.26-1
 - New upstream version
 
