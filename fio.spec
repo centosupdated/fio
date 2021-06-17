@@ -1,14 +1,16 @@
 Name:		fio
-Version:	3.26
-Release:	2%{?dist}
+Version:	3.27
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
 URL:		http://git.kernel.dk/?p=fio.git;a=summary
-Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
-Patch0:		0001-don-t-access-dlclose-d-dynamic-ioengine-object-after.patch
+Source0:	http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
+Source1:	https://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2.asc
+Source2:	https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git/plain/keys/F7D358FB2971E0A6.asc
 
 BuildRequires:	gcc
+BuildRequires:	gnupg2
 BuildRequires:	libaio-devel
 BuildRequires:	zlib-devel
 BuildRequires:	python3-devel
@@ -142,6 +144,7 @@ RDMA engine for %{name}.
 
 %prep
 %autosetup -p1
+%{gpgverify} --keyring='%{SOURCE2}' --signature='%{SOURCE1}' --data='%{SOURCE0}'
 
 pathfix.py -i %{__python3} -pn \
  tools/fio_jsonplus_clat2csv \
@@ -208,6 +211,10 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Thu Jun 17 2021 Eric Sandeen <sandeen@redhat.com> 3.27-1
+- New upstream version
+- Add signature check
+
 * Tue May 18 2021 Eric Sandeen <sandeen@redhat.com> 3.26-2
 - Another fix for dynamic engines (#1956963)
 
