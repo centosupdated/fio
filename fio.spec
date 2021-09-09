@@ -1,6 +1,6 @@
 Name:		fio
-Version:	3.27
-Release:	3%{?dist}
+Version:	3.28
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -8,9 +8,6 @@ URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source0:	http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 Source1:	https://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2.asc
 Source2:	https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git/plain/keys/F7D358FB2971E0A6.asc
-
-Patch0:		0001-fio-remove-raw-device-support.patch
-Patch1:		0001-ioengines-fix-crash-with-enghelp-option.patch
 
 BuildRequires:	gcc
 BuildRequires:	gnupg2
@@ -214,6 +211,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Thu Sep 092021 Eric Sandeen <sandeen@redhat.com> 3.28-1
+- New upstream version
+
 * Mon Aug 23 2021 Eric Sandeen <sandeen@redhat.com> 3.27-3
 - Fix FTBFS for new kernel headers (raw device support is gone)
 - Fix crash with --enghelp option
