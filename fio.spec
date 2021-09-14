@@ -1,6 +1,6 @@
 Name:		fio
 Version:	3.28
-Release:	1%{?dist}
+Release:	2%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -211,6 +211,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 3.28-2
+- Rebuilt with OpenSSL 3.0.0
+
 * Thu Sep 092021 Eric Sandeen <sandeen@redhat.com> 3.28-1
 - New upstream version
 
