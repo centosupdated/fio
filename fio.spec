@@ -1,6 +1,6 @@
 Name:		fio
-Version:	3.28
-Release:	3%{?dist}
+Version:	3.29
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -8,6 +8,9 @@ URL:		http://git.kernel.dk/?p=fio.git;a=summary
 Source0:	http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 Source1:	https://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2.asc
 Source2:	https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git/plain/keys/F7D358FB2971E0A6.asc
+
+Patch0:		fio-3.29-link-t-io_uring-with-libaio.patch
+Patch1:		fio-3.29-use-LDFLAGS-for-dynamic-engines.patch
 
 BuildRequires:	gcc
 BuildRequires:	gnupg2
@@ -211,13 +214,16 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Wed Jan 26 2022 Eric Sandeen <sandeen@redhat.com> 3.29-1
+- New upstream version
+
 * Thu Jan 20 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.28-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
 * Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 3.28-2
 - Rebuilt with OpenSSL 3.0.0
 
-* Thu Sep 092021 Eric Sandeen <sandeen@redhat.com> 3.28-1
+* Thu Sep 09 2021 Eric Sandeen <sandeen@redhat.com> 3.28-1
 - New upstream version
 
 * Mon Aug 23 2021 Eric Sandeen <sandeen@redhat.com> 3.27-3
