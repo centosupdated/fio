@@ -1,6 +1,6 @@
 Name:		fio
 Version:	3.27
-Release:	4%{?dist}
+Release:	7%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -9,6 +9,7 @@ Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 
 Patch0:		0001-ioengines-fix-crash-with-enghelp-option.patch
 Patch1:		0001-fio-remove-raw-device-support.patch
+Patch2:		0001-fio-use-LDFLAGS-when-linking-dynamic-engines.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -210,6 +211,13 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Tue Feb 08 2022 Eric Sandeen <sandeen@redhat.com> - 3.27.7
+- Use LDFLAGS when linking dynamic engines
+  Related: rhbz#2044858
+
+* Tue Aug 10 2021 Eric Sandeen <sandeen@redhat.com> - 3.27.5
+- Add gating CI yaml file
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 3.27-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
