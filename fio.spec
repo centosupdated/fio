@@ -1,5 +1,5 @@
 Name:		fio
-Version:	3.29
+Version:	3.30
 Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
@@ -9,8 +9,6 @@ Source0:	http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 Source1:	https://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2.asc
 Source2:	https://git.kernel.org/pub/scm/docs/kernel/pgpkeys.git/plain/keys/F7D358FB2971E0A6.asc
 
-Patch0:		fio-3.29-link-t-io_uring-with-libaio.patch
-Patch1:		fio-3.29-use-LDFLAGS-for-dynamic-engines.patch
 
 BuildRequires:	gcc
 BuildRequires:	gnupg2
@@ -167,7 +165,7 @@ EXTFLAGS="$RPM_OPT_FLAGS" LDFLAGS="$RPM_LD_FLAGS" make V=1 %{?_smp_mflags}
 make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$RPM_BUILD_ROOT INSTALL="install -p"
 
 %files
-%doc README REPORTING-BUGS HOWTO examples
+%doc README.rst REPORTING-BUGS HOWTO.rst examples
 %doc MORAL-LICENSE GFIO-TODO SERVER-TODO STEADYSTATE-TODO
 %license COPYING
 %dir %{_datadir}/%{name}
@@ -214,6 +212,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Thu Apr 07 2022 Eric Sandeen <sandeen@redhat.com> 3.30-1
+- New upstream version
+
 * Wed Jan 26 2022 Eric Sandeen <sandeen@redhat.com> 3.29-1
 - New upstream version
 - Drop librbd for ppc64le as ceph no longer builds for that arch
