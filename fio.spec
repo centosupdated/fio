@@ -1,6 +1,6 @@
 Name:		fio
-Version:	3.30
-Release:	3%{?dist}
+Version:	3.31
+Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -241,16 +241,19 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Wed Aug 10 2022 Eric Sandeen <sandeen@redhat.com> - 3.32-1
+- New upstream version
+
 * Wed Jul 27 2022 Amit Shah <amitshah@fedoraproject.og> - 3.30-3
 - Allow building without nbd, rbd, rados support
 
 * Thu Jul 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 3.30-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
 
-* Thu Apr 07 2022 Eric Sandeen <sandeen@redhat.com> 3.30-1
+* Thu Apr 07 2022 Eric Sandeen <sandeen@redhat.com> - 3.30-1
 - New upstream version
 
-* Wed Jan 26 2022 Eric Sandeen <sandeen@redhat.com> 3.29-1
+* Wed Jan 26 2022 Eric Sandeen <sandeen@redhat.com> - 3.29-1
 - New upstream version
 - Drop librbd for ppc64le as ceph no longer builds for that arch
 
@@ -260,27 +263,27 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 * Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com> - 3.28-2
 - Rebuilt with OpenSSL 3.0.0
 
-* Thu Sep 09 2021 Eric Sandeen <sandeen@redhat.com> 3.28-1
+* Thu Sep 09 2021 Eric Sandeen <sandeen@redhat.com> - 3.28-1
 - New upstream version
 
-* Mon Aug 23 2021 Eric Sandeen <sandeen@redhat.com> 3.27-3
+* Mon Aug 23 2021 Eric Sandeen <sandeen@redhat.com> - 3.27-3
 - Fix FTBFS for new kernel headers (raw device support is gone)
 - Fix crash with --enghelp option
 
 * Wed Jul 21 2021 Fedora Release Engineering <releng@fedoraproject.org> - 3.27-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
-* Thu Jun 17 2021 Eric Sandeen <sandeen@redhat.com> 3.27-1
+* Thu Jun 17 2021 Eric Sandeen <sandeen@redhat.com> - 3.27-1
 - New upstream version
 - Add signature check
 
-* Tue May 18 2021 Eric Sandeen <sandeen@redhat.com> 3.26-2
+* Tue May 18 2021 Eric Sandeen <sandeen@redhat.com> - 3.26-2
 - Another fix for dynamic engines (#1956963)
 
-* Fri Mar 12 2021 Eric Sandeen <sandeen@redhat.com> 3.26-1
+* Fri Mar 12 2021 Eric Sandeen <sandeen@redhat.com> - 3.26-1
 - New upstream version
 
-* Mon Feb 08 2021 Eric Sandeen <sandeen@redhat.com> 3.25-3
+* Mon Feb 08 2021 Eric Sandeen <sandeen@redhat.com> - 3.25-3
 - Fix segfault with external IO engines and multiple threads
 - Enable dev-dax, pmemblk, libpmem engines for ppc64le
 
