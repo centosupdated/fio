@@ -1,5 +1,5 @@
 Name:		fio
-Version:	3.31
+Version:	3.32
 Release:	1%{?dist}
 Summary:	Multithreaded IO generation tool
 
@@ -212,6 +212,9 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Wed Sep 07 2022 Davide Cavalca <dcavalca@fedoraproject.org> - 3.32-1
+- New upstream version (RHBZ#2033897)
+
 * Wed Aug 10 2022 Eric Sandeen <sandeen@redhat.com> - 3.31-1
 - New upstream version
 - Revert with/without change below, does not pass build
