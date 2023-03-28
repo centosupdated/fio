@@ -1,6 +1,6 @@
 Name:		fio
 Version:	3.27
-Release:	7%{?dist}
+Release:	8%{?dist}
 Summary:	Multithreaded IO generation tool
 
 License:	GPLv2
@@ -10,6 +10,7 @@ Source:		http://brick.kernel.dk/snaps/%{name}-%{version}.tar.bz2
 Patch0:		0001-ioengines-fix-crash-with-enghelp-option.patch
 Patch1:		0001-fio-remove-raw-device-support.patch
 Patch2:		0001-fio-use-LDFLAGS-when-linking-dynamic-engines.patch
+Patch3:		0001-fio-os-detect-pmull-suooprt-on-arm.patch
 
 BuildRequires:	gcc
 BuildRequires:	libaio-devel
@@ -211,6 +212,10 @@ make install prefix=%{_prefix} mandir=%{_mandir} libdir=%{_libdir}/fio DESTDIR=$
 %endif
 
 %changelog
+* Mon Oct 24 2022 Pavel Reichl <preichl@redhat.com> - 3.27-8
+- Fix fio failure with --verify=crc32c on arm
+  Related: rhbz#1974189
+
 * Tue Feb 08 2022 Eric Sandeen <sandeen@redhat.com> - 3.27.7
 - Use LDFLAGS when linking dynamic engines
   Related: rhbz#2044858
